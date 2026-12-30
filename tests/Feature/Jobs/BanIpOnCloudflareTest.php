@@ -148,3 +148,26 @@ it('handles empty ruleset by using default expression', function (): void {
         return true;
     });
 });
+
+it('bans a wordpress probe without a queue worker', function (): void {
+    config(['queue.default' => 'database']);
+    app()->detectEnvironment(fn () => 'production');
+
+    Http::fake([
+        'api.cloudflare.com/*' => Http::response([
+            'result' => [
+                'rules' => [
+                    [
+                        'id' => 'test-rule-id',
+                        'expression' => '(ip.src eq 1.2.3.4)',
+                    ],
+                ],
+            ],
+        ]),
+    ]);
+
+    $this->get('/wp-login.php')->assertForbidden();
+
+    Http::assertSent(fn ($request): bool => $request->method() === 'PATCH'
+        && $request->data()['expression'] === '(ip.src eq 1.2.3.4) or (ip.src eq 127.0.0.1)');
+});

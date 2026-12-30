@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Symfony\Component\HttpFoundation\Response;
 
+use function Illuminate\Support\defer;
+
 class BanMaliciousIpMiddleware
 {
     private const int MAX_404_COUNT = 5;
@@ -71,6 +73,6 @@ class BanMaliciousIpMiddleware
             return;
         }
 
-        BanIpOnCloudflare::dispatch($ip, $reason);
+        defer(fn () => BanIpOnCloudflare::dispatchSync($ip, $reason))->always();
     }
 }

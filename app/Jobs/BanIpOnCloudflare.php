@@ -2,45 +2,33 @@
 
 namespace App\Jobs;
 
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\Middleware\WithoutOverlapping;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
-class BanIpOnCloudflare implements ShouldBeUnique, ShouldQueue
+class BanIpOnCloudflare implements ShouldQueue
 {
     use Queueable;
-
-    public int $tries = 5;
-
-    public int $uniqueFor = 3600;
 
     public function __construct(
         public string $ip,
         public string $reason,
     ) {}
 
-    public function uniqueId(): string
-    {
-        return $this->ip;
-    }
-
-    /**
-     * @return array<int, WithoutOverlapping>
-     */
-    public function middleware(): array
-    {
-        return [
-            new WithoutOverlapping('cloudflare-ip-ban')
-                ->releaseAfter(10)
-                ->expireAfter(60),
-        ];
-    }
-
     public function handle(): void
+    {
+        Cache::lock('cloudflare-ip-ban', 60)->block(10, fn () => $this->ban());
+    }
+
+    public function failed(): void
+    {
+        Cache::forget("ip_banned:{$this->ip}");
+    }
+
+    private function ban(): void
     {
         $expression = $this->fetchCurrentExpression();
 
