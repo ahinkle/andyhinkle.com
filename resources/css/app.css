@@ -105,6 +105,114 @@ pre code {
     content: none;
 }
 
+.big-number {
+    @apply mt-20 mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-white/10 pt-10 text-2xl font-medium tracking-tight text-gray-400 md:text-3xl;
+}
+
+.big-number span {
+    @apply bg-linear-to-b from-white from-30% to-gray-500 bg-clip-text -ml-[0.05em] pr-[0.06em] text-8xl leading-none font-bold tracking-[-0.06em] text-transparent md:text-9xl;
+}
+
+.big-number-warm span {
+    @apply from-amber-200 to-amber-500;
+}
+
+.big-number-words span {
+    @apply text-6xl md:text-8xl;
+}
+
+.timeline {
+    @apply my-8 ml-1.5;
+}
+
+.timeline li {
+    @apply relative grid grid-cols-[1fr_auto] items-center gap-x-6 border-l border-white/15 pb-10 pl-8 last:border-transparent last:pb-0;
+}
+
+.timeline li::before {
+    @apply absolute top-1 -left-[6.5px] size-3 rounded-full bg-white ring-4 ring-gray-950 content-[''];
+}
+
+.timeline time {
+    @apply col-start-1 text-sm text-gray-400;
+}
+
+.timeline strong {
+    @apply col-start-1 mt-1 text-xl font-semibold text-white;
+}
+
+.timeline p {
+    @apply col-start-1 mt-1 text-sm leading-relaxed text-gray-400;
+}
+
+.timeline a {
+    @apply underline decoration-white/30 underline-offset-4 hover:decoration-white;
+}
+
+.timeline data {
+    @apply col-start-2 text-right row-span-3 row-start-1 text-3xl font-semibold tracking-tight text-white tabular-nums sm:text-4xl;
+}
+
+.timeline small {
+    @apply mt-1 block text-sm font-normal tracking-normal text-gray-400;
+}
+
+.stat-grid {
+    @apply my-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-3;
+}
+
+.stat-grid-2 {
+    @apply sm:grid-cols-2;
+}
+
+.stat-grid-4 {
+    @apply sm:grid-cols-4;
+}
+
+.stat-grid-row {
+    @apply grid-cols-3;
+}
+
+.stat-grid > div {
+    @apply flex flex-col-reverse justify-end gap-2 bg-gray-950 p-5;
+}
+
+.stat-grid:not(.stat-grid-row) > div:last-child:nth-child(odd) {
+    @apply col-span-2 sm:col-span-1;
+}
+
+.stat-grid dt {
+    @apply text-sm leading-snug text-gray-400;
+}
+
+.stat-grid dd {
+    @apply text-2xl leading-none font-semibold tracking-tight whitespace-nowrap text-white tabular-nums sm:text-3xl;
+}
+
+.stat-grid small {
+    @apply ml-1 text-base font-medium tracking-normal text-gray-400;
+}
+
+.chat-counts {
+    @apply my-8 divide-y divide-white/10 border-y border-white/10;
+}
+
+.chat-counts > div {
+    @apply grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-4;
+}
+
+.chat-counts dt span {
+    @apply inline-block rounded-2xl rounded-bl-sm bg-white/10 px-4 py-2 text-base text-white;
+}
+
+.chat-counts dd {
+    @apply text-right text-3xl leading-none font-semibold tracking-tight text-white tabular-nums sm:text-4xl;
+}
+
+.chat-counts dd + dd {
+    @apply col-span-2 max-w-lg text-left text-sm leading-relaxed font-normal tracking-normal text-gray-400 sm:text-sm;
+}
+
 @font-face {
     font-family: 'Inter';
     font-style: normal;
